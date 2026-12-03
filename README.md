@@ -56,7 +56,7 @@ O build do kernel fica no diretório irmão `../armbian-build/`:
 Todos os patches estão em `patches/` e são copiados para
 `../armbian-build/userpatches/kernel/archive/sunxi-6.18/` por
 `scripts/build-kernel.sh`. Ordem (léxica): **0003 → 0005 → 0006 → 0010 →
-0011**.
+0011 → 0012**.
 
 - `0003` — pad-select do TCON (o kernel 6.18 já faz via quirk; inofensivo).
 - `0005` — substitui as tabelas H616 pelas **97 entradas** extraídas do
@@ -64,8 +64,12 @@ Todos os patches estão em `patches/` e são copiados para
 - `0006` — seleciona a interface I2C da PHY (`JTAG_PHY_CONFIG = 0x10`), que o
   stock escreve antes de cada configuração; sem isso os writes podem ser
   descartados em silêncio.
-- `0010` — diagnóstico: readback I2C e estado da PHY no power-on.
-- `0011` — pulso real de reset na PHY antes de configurar.
+- `0010` — diagnóstico: readback I2C, estado no power-on, clock TMDS real e
+  falhas de I2C.
+- `0011` — pulso **real** de reset na PHY (deassert → assert → deassert).
+- `0012` — `configure_phy` específico de H616 fiel ao stock: não escreve
+  `0x13`/`0x05`, mantém SVSRET baixo durante o reset e só usa
+  `MSM_CTRL=0x8006` em 594 MHz.
 
 `0006` só atua se o nó HDMI mantiver o compatible
 `allwinner,sun50i-h616-dw-hdmi`.

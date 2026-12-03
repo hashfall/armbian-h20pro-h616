@@ -203,10 +203,10 @@ O `dw_hdmi_phy_init` genérico do mainline também escreve:
 ```
 
 O stock **não** escreve esses três (exceto `0x17 = 0x8006` em 594 MHz).
-Se o lock ainda falhar depois dos patches 0005/0006, o próximo passo é um
-`configure_phy` específico de H616 que reproduza o stock:
-não escrever 0x13/0x05, usar `MSM_CTRL=0x8006` em 594 MHz e fazer o toggle
-`SVSRET 0 -> 1` por modo.
+Isso está implementado no patch `0012`, que registra um `configure_phy`
+específico de H616: não escreve 0x13/0x05, usa `MSM_CTRL=0x8006` em 594 MHz
+e mantém SVSRET baixo enquanto a PHY está em reset (o caminho genérico passa
+a fazer o toggle 0 → 1 só para o H616).
 
 ### Ordem de prioridade
 

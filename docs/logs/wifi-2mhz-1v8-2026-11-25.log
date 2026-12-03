@@ -1,0 +1,32 @@
+[?2004l[?2004h[?2004l
+[?2004hroot@h20pro:~# stty echo
+[?2004l[?2004hroot@h20pro:~# sysctl -w kernel.hung_task_panic=0 >/dev/null 2>&1; dmesg -n 4; echo ===PRE; dmesg | grep -a mmc3; cat /sys/kernel/debug/mmc3/ios 2>/dev/null | head -9; cat /sys/kernel/debug/gpio | grep -iE 'reg_vcc|reset'; echo ===GO
+[?2004l===PRE
+[    2.418284] mmc3: new high speed SDIO card at address 390b
+clock:		2000000 Hz
+actual clock:	2000000 Hz
+vdd:		21 (3.3 ~ 3.4 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	0 (1 bits)
+timing spec:	2 (sd high-speed)
+signal voltage:	1 (1.80 V)
+ gpio-210 (                    |reg_vcc_wifi        ) out hi 
+ gpio-211 (                    |reset               ) out hi ACTIVE LOW
+===GO
+[?2004hroot@h20pro:~# (modprobe sprdwl_ng) >/dev/null 2>&1 &
+[?2004l[1] 1161
+[?2004hroot@h20pro:~# sdiohal err:func num err!!! func num is 2!!!
+sdiohal err:get func err
+sdiohal mmc3:390b:2: probe with driver sdiohal failed with error -1
+sunxi-mmc 4021000.mmc: data error, sending stop command
+sdiohal err:dt readl fail ret:-110, system_addr=0x4083c208
+WCN_ERR: marlin read chip ID fail, ret=-110
+WCN_ERR: load_firmware_data_path: open file /system/etc/firmware/wcnmodem.bin error
+WCN_ERR:  sprdwcn_bus_direct_write_dispack: dt write error:-1
+WCN_ERR: marlin_firmware_write download error
+WCN_ERR: btwifi_download_firmware firmware write error
+WCN_ERR: marlin download timeout
+
+===FIM===

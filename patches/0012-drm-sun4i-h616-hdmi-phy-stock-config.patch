@@ -1,0 +1,159 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Local Debug <debug@localhost>
+Date: Fri, 20 Nov 2026 00:00:00 +0000
+Subject: [PATCH] drm: sun4i: hdmi phy: reproduce stock H616 phy301 setup
+
+The H616 in this box uses the phy301 tables from the Android BSP, but the
+generic Synopsys configuration still writes PLLPHBYCTRL (0x13) and
+CKCALCTRL (0x05), and always programs MSM_CTRL.  The BSP does none of
+that: it only writes MSM_CTRL at 594 MHz and keeps SVSRET low while the
+PHY is in reset.
+
+Add a H616 specific configure_phy callback that follows the BSP sequence,
+and fix the SVSRET ordering in the shared PHY configure path.  The BSP
+also holds PHYRSTZ asserted while powering the PHY down and raising
+SVSRET, and only releases it afterwards; mirror that too.
+
+Signed-off-by: Local Debug <debug@localhost>
+---
+--- a/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
++++ b/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
+@@ -1124,6 +1124,52 @@
+ 			   0xffff0000, 0x80c00000);
+ }
+ 
++/*
++ * The stock phy301 configuration used on sun50iw9 differs from the generic
++ * Synopsys sequence: it never writes PLLPHBYCTRL (0x13) or CKCALCTRL (0x05),
++ * only programs MSM_CTRL at the HDMI 2.0 rate and takes GMP from the table.
++ * Reproduce that here, otherwise the PLL never locks on this PHY.
++ */
++static int sun50i_h616_hdmi_phy_configure(struct dw_hdmi *hdmi, void *data,
++					  unsigned long mpixelclock)
++{
++	struct sun8i_hdmi_phy *phy = data;
++	const struct dw_hdmi_mpll_config *mpll_config = phy->variant->mpll_cfg;
++	const struct dw_hdmi_curr_ctrl *curr_ctrl = phy->variant->cur_ctr;
++	const struct dw_hdmi_phy_config *phy_config = phy->variant->phy_cfg;
++
++	for (; mpll_config->mpixelclock != ~0UL; mpll_config++)
++		if (mpixelclock <= mpll_config->mpixelclock)
++			break;
++
++	for (; curr_ctrl->mpixelclock != ~0UL; curr_ctrl++)
++		if (mpixelclock <= curr_ctrl->mpixelclock)
++			break;
++
++	for (; phy_config->mpixelclock != ~0UL; phy_config++)
++		if (mpixelclock <= phy_config->mpixelclock)
++			break;
++
++	if (mpll_config->mpixelclock == ~0UL ||
++	    curr_ctrl->mpixelclock == ~0UL ||
++	    phy_config->mpixelclock == ~0UL)
++		return -EINVAL;
++
++	/* Same order and registers as the BSP phy301_configure(). */
++	dw_hdmi_phy_i2c_write(hdmi, mpll_config->res[0].cpce, 0x06);
++	dw_hdmi_phy_i2c_write(hdmi, curr_ctrl->curr[0], 0x10);
++	dw_hdmi_phy_i2c_write(hdmi, mpll_config->res[0].gmp, 0x15);
++	dw_hdmi_phy_i2c_write(hdmi, phy_config->term, 0x19);
++	dw_hdmi_phy_i2c_write(hdmi, phy_config->sym_ctr, 0x09);
++	dw_hdmi_phy_i2c_write(hdmi, phy_config->vlev_ctr, 0x0e);
++
++	/* MSM_CTRL is only programmed by the BSP at 594 MHz. */
++	if (mpixelclock >= 594000000)
++		dw_hdmi_phy_i2c_write(hdmi, 0x8006, 0x17);
++
++	return 0;
++}
++
+ static void sun8i_hdmi_phy_init_a83t(struct sun8i_hdmi_phy *phy)
+ {
+ 	sun8i_hdmi_phy_unlock(phy);
+@@ -1288,6 +1334,8 @@
+ 		plat_data->mpll_cfg = variant->mpll_cfg;
+ 		plat_data->cur_ctr = variant->cur_ctr;
+ 		plat_data->phy_config = variant->phy_cfg;
++		plat_data->priv_data = phy;
++		plat_data->configure_phy = variant->configure_phy;
+ 	}
+ }
+ 
+@@ -1334,6 +1382,7 @@
+ 	.cur_ctr  = sun50i_h616_cur_ctr,
+ 	.mpll_cfg = sun50i_h616_mpll_cfg,
+ 	.phy_cfg  = sun50i_h616_phy_config,
++	.configure_phy = &sun50i_h616_hdmi_phy_configure,
+ 	.phy_init = &sun50i_hdmi_phy_init_h6,
+ };
+ 
+--- a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h
++++ b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h
+@@ -154,6 +154,8 @@
+ 	const struct dw_hdmi_mpll_config *mpll_cfg;
+ 	const struct dw_hdmi_phy_config *phy_cfg;
+ 	const struct dw_hdmi_phy_ops *phy_ops;
++	int (*configure_phy)(struct dw_hdmi *hdmi, void *data,
++			     unsigned long mpixelclock);
+ 	const struct regmap_config *regmap_config;
+ 	void (*phy_init)(struct sun8i_hdmi_phy *phy);
+ };
+ 
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
+@@ -1683,6 +1683,52 @@
+ 	unsigned long mpixelclock = hdmi->hdmi_data.video_mode.mpixelclock;
+ 	unsigned long mtmdsclock = hdmi->hdmi_data.video_mode.mtmdsclock;
+ 	int ret;
++	bool h616;
++
++	h616 = of_device_is_compatible(hdmi->dev->of_node,
++				       "allwinner,sun50i-h616-dw-hdmi");
++
++	if (h616) {
++		/*
++		 * The BSP phy301 keeps PHYRSTZ asserted while it powers the
++		 * PHY down and raises SVSRET, and only then releases the
++		 * reset.  The generic sequence releases it first.
++		 */
++		hdmi_writeb(hdmi, HDMI_MC_PHYRSTZ_PHYRSTZ, HDMI_MC_PHYRSTZ);
++		dw_hdmi_phy_gen2_txpwron(hdmi, 0);
++		dw_hdmi_phy_gen2_pddq(hdmi, 1);
++		dw_hdmi_phy_enable_svsret(hdmi, 0);
++		dw_hdmi_phy_enable_svsret(hdmi, 1);
++		hdmi_writeb(hdmi, 0, HDMI_MC_PHYRSTZ);
++
++		dw_hdmi_set_high_tmds_clock_ratio(hdmi, display);
++
++		hdmi_writeb(hdmi, HDMI_MC_HEACPHY_RST_ASSERT, HDMI_MC_HEACPHY_RST);
++
++		dw_hdmi_phy_i2c_set_addr(hdmi, HDMI_PHY_I2CM_SLAVE_ADDR_PHY_GEN2);
++
++		if (pdata->configure_phy)
++			ret = pdata->configure_phy(hdmi, pdata->priv_data,
++						   mpixelclock);
++		else
++			ret = phy->configure(hdmi, pdata, mpixelclock);
++		if (ret) {
++			dev_err(hdmi->dev,
++				"PHY configuration failed (clock %lu)\n",
++				mpixelclock);
++			return ret;
++		}
++
++		dw_hdmi_phy_dump(hdmi, "readback");
++
++		/* Wait for resuming transmission of TMDS clock and data */
++		if (mtmdsclock > HDMI14_MAX_TMDSCLK)
++			msleep(100);
++
++		/* phy301 powers up with PDDQ first and TXPWRON last. */
++		dw_hdmi_phy_gen2_pddq(hdmi, 0);
++		return dw_hdmi_phy_power_on(hdmi);
++	}
+ 
+ 	dw_hdmi_phy_power_off(hdmi);
+ 
+-- 
+2.51.0

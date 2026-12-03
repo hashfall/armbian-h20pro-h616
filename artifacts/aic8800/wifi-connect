@@ -1,0 +1,40 @@
+#!/bin/sh
+# Conecta o wlan0 (Wi-Fi interno AIC8800D80 ou dongle USB) a uma rede via
+# wpa_supplicant + systemd-networkd. O Ethernet continua como rota principal
+# (metrica 600 no wlan0).
+# uso: wifi-connect <SSID> <senha>
+set -e
+SSID="$1"
+PASS="$2"
+if [ -z "$SSID" ]; then
+    echo "uso: wifi-connect <SSID> <senha>"
+    exit 1
+fi
+
+mkdir -p /etc/wpa_supplicant
+wpa_passphrase "$SSID" "$PASS" > /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+chmod 600 /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+
+cat > /etc/systemd/network/25-wlan.network <<EOF
+[Match]
+Name=wlan0
+
+[Network]
+DHCP=yes
+
+[DHCPv4]
+RouteMetric=600
+
+[IPv6AcceptRA]
+RouteMetric=600
+EOF
+
+systemctl enable wpa_supplicant@wlan0.service
+systemctl restart wpa_supplicant@wlan0.service
+networkctl reload
+sleep 6
+
+echo "=== LINK"
+iw dev wlan0 link 2>&1
+echo "=== IP"
+ip -4 -br addr show wlan0

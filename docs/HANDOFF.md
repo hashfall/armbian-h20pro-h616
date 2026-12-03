@@ -29,9 +29,26 @@ O build fica em `../armbian-build` (fora do repo); ele é recriado pelo
 sudo ./scripts/setup-host.sh
 ```
 
-Instala Docker, `qemu-user-static`, `qemu-user-binfmt`, `dtc` e registra o
-binfmt **estático** de aarch64 (necessário para `chroot` no rootfs do SD).
-Testado em Arch/CachyOS; há caminho para Debian/Ubuntu.
+Instala Docker, `qemu-user-static` (ou `qemu-user-binfmt` em releases novas,
+como Ubuntu 26.04), `dtc` e registra o binfmt **estático** de aarch64
+(necessário para `chroot` no rootfs do SD). Testado em Arch/CachyOS e em
+Ubuntu 26.04.
+
+### WSL2 (Windows)
+
+O WSL2 não vê USB por padrão. Use `usbipd-win`:
+
+```powershell
+winget install dorssel.usbipd-win
+usbipd list
+usbipd bind --busid 1-8      # admin, uma vez (CP2102 = UART)
+usbipd bind --busid 1-9      # admin, uma vez (leitor de SD)
+usbipd attach --wsl --busid 1-8
+usbipd attach --wsl --busid 1-9
+```
+
+Dentro do WSL aparecem `/dev/ttyUSB0` (UART CP2102) e `/dev/sde1` (SD).
+`wsl --mount` não serve para dispositivos USB e exige elevação.
 
 ## 4. Patches (ordem léxica = ordem de aplicação)
 
@@ -40,12 +57,14 @@ Testado em Arch/CachyOS; há caminho para Debian/Ubuntu.
 | `0003-drm-sun4i-tcon-pad-select.patch` | liga o pad-select do TCON (redundante no 6.18, inofensivo) |
 | `0005-drm-sun4i-h616-hdmi-phy-stock-tables.patch` | **97 entradas** de PLL/terminação extraídas do kernel stock (phy301) |
 | `0006-drm-bridge-dw-hdmi-select-phy-i2c.patch` | escreve `JTAG_PHY_CONFIG (0x3034)=0x10` antes de configurar a PHY |
-| `0010-drm-sun4i-hdmi-phy-debug.patch` | **diagnóstico**: readback I2C da PHY + estado no power-on |
-| `0011-drm-sun4i-hdmi-phy-reset-pulse.patch` | **diagnóstico/correção**: pulso real de reset na PHY |
+| `0010-drm-sun4i-hdmi-phy-debug.patch` | **diagnóstico**: readback I2C da PHY, estado no power-on, clock TMDS real |
+| `0011-drm-sun4i-hdmi-phy-reset-pulse.patch` | **correção**: pulso real de reset na PHY (deassert → assert → deassert) |
+| `0012-drm-sun4i-h616-hdmi-phy-stock-config.patch` | **correção**: `configure_phy` H616 fiel ao phy301 (sem 0x13/0x05, SVSRET, MSM em 594 MHz) |
 
 `0005`/`0006` vêm da engenharia reversa do stock (ver
 `docs/hdmi-stock-re.md`). `0010`/`0011` podem ser removidos quando o HDMI
-estiver estável.
+estiver estável. O suporte H616 base vem do patch do próprio Armbian
+(`patches.drm/0039`), aplicado antes dos userpatches.
 
 ## 5. Compilar
 
@@ -249,3 +268,60 @@ Para repetir exatamente o build, fixe o commit do kernel:
 ```bash
 KERNELBRANCH=commit:fd7cfd39c885 ./scripts/build-kernel.sh
 ```
+
+## 14. Build P3e11 (2026-11-20) — reset retido da PHY
+
+- Build **ok**: `6.18.64-...-P3e11-...`, instalado no SD; o U-Boot confirmou
+  a Image nova (35.326.464 bytes).
+- O `0012` reproduz o reset do BSP phy301: asserta `PHYRSTZ` enquanto
+  `TXPWRON=0`, `PDDQ=1` e `SVSRET` vai de 0 para 1; só então libera o reset,
+  escreve os registradores I2C e liga com `PDDQ=0` antes de `TXPWRON=1`.
+- **Resultado: o PLL da PHY continua sem travar** — em 172,78 MHz **e** em
+  65 MHz. O teste de 65 MHz usou clock exato, tabela stock correta
+  (`06=0072 10=0008 15=0003 19=0004 09=8009 0e=0232`) e `stat0=00`.
+- O `PLL_VIDEO0` da CCU está **lockado** (`pll0=b8004002 lock=1`) e o clock
+  HDMI está habilitado; o dump completo dos 32 registradores I2C da PHY bate
+  com o stock. A sequência completa reexecutada com clock já estável também
+  falhou.
+- **O que sobrou é hardware/clock de referência da PHY**: o DTB stock foi
+  extraído e mostra `ddc_en_io_ctrl=0`/`power_io_ctrl=0` (não há GPIO de
+  DDC/power); `hdmi_power0/1` são nomes de regulator que não existem como
+  nós no DTB vendor (as rails do PMIC já estão ligadas). `HPD=0`/`EDID=0`
+  **não** é culpa do monitor/cabo (conhecidos bons; testados no notebook).
+- Relatório completo: `docs/logs/2026-11-20-p3e11.md`.
+- **Não iniciar outro build** sem prova de hardware ou port do BSP vendor.
+
+## 15. Parada em 2026-11-20 (atualizada em 2026-11-23)
+
+- SD com kernel **6.18.65 (P34a2)** e DTB corretos; `/boot/armbianEnv.txt`
+  foi restaurado para `video=HDMI-A-1:1920x1080@60e`.
+  O kernel 6.18.65 instalado ainda contém o bypass `0013` (removido de
+  `patches/`; um build limpo futuro o tira).
+- `artifacts/` com os debs `P3e11`.
+- Scripts corrigidos: seleção do deb mais novo no
+  `install-kernel-to-sd.sh` e suporte a Ubuntu 26.04 no `setup-host.sh`.
+- Regra registrada no `AGENTS.md`: monitor/cabo são conhecidos bons; não
+  re-perguntar nem culpar o cabo/monitor por `HPD=0`/`EDID=0`.
+- **Firmware stock baixado** (`64ce8ddd…`) e `sunxi.fex`/`sys_config.fex`
+  extraídos em `.work/stock/`. O nó HDMI vendor tem
+  `hdmi_power0="vcc-hdmi"`, `hdmi_power1="vdd-hdmi"`, `ddc_en_io_ctrl=0`,
+  `power_io_ctrl=0`.
+- **Build 6.18.65/P34a2 com `0013` (bypass STR_STATUS):** bootou com
+  `STR_STATUS=0x0020` e o bypass aplicado; `fb0=1024x768`, connector
+  `enabled/On`, **monitor preto**. O bit5 não é o lock; `0013` é falso e foi
+  removido de `patches/`.
+- **Testes de módulo feitos (2026-11-23, sem build):**
+  - ANA/REXT (`0x6010004=0x80c00000`, `0x6010000=1`): sem lock.
+  - `ENHPDRXSENSE=0` (conf0 `0x2a`): sem lock.
+  - HEAC pós-reset (`0x01`): volta a `0x41` depois da sequência; sem lock.
+  - `PHY_STAT0=0x00`, `heac=0x41`; `STR_STATUS` (I2C `0x1f`) = `0x0020`
+    (não é o lock).
+- **Candidatos esgotados:** tabela, JTAG, reset, clock, REXT, HPD sense,
+  HEAC e bypass de `STR_STATUS`.
+- **Incidente:** a caixa subiu pelo eMMC (`root@x96q`, 6.18.63) porque o SD
+  estava no leitor do PC. Só `/tmp` foi criado/removido e o eMMC foi
+  desligado limpo; nenhum pacote/DTB alterado. Conferir sempre
+  `findmnt -no SOURCE /`.
+- **Retomar por:** prova de hardware no conector HDMI (5 V/HPD e, se
+  possível, clock TMDS) ou port do `phy_initialize`/`hdmi_configure` do BSP
+  vendor para o mainline. Não repetir as tentativas já descartadas.

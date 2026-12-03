@@ -1,0 +1,148 @@
+ÿ
+U-Boot SPL 2026.10_armbian-2026.10-S5508-P993f-H5c9e-V8c99-Bd800-R448a (Nov 13 2026 - 01:06:05 +0000)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.14.11(debug):armbian
+NOTICE:  BL31: Built : 01:05:46, Nov 13 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0b8590, model: hechuang,x96q LPDDR3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-P993f-H5c9e-V8c99-Bd800-R448a (Nov 13 2026 - 01:06:05 +0000) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: hechuang,x96q LPDDR3
+DRAM:  1 GiB
+Core:  67 devices, 19 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0, mmc@4021000: 3, mmc@4022000: 1
+Loading Environment from FAT...Unable to use mmc 0:1...
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+No USB device found
+Net:   No ethernet found.
+starting USB...
+No USB controllers found
+       scanning usb for storage devices... 0 Storage Device(s) found
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot/boot.scr
+5475 bytes read in 3 ms (1.7 MiB/s)
+## Executing script at 4fc00000
+U-boot loaded from SD
+Boot script loaded from mmc
+244 bytes read in 2 ms (119.1 KiB/s)
+Load fdt: /boot/dtb/allwinner/sun50i-h313-x96q-lpddr3.dtb
+46035 bytes read in 9 ms (4.9 MiB/s)
+Working FDT set to 4fa00000
+4777 bytes read in 10 ms (465.8 KiB/s)
+Applying kernel provided DT fixup script (sun50i-h616-fixup.scr)
+## Executing script at 45000000
+12124935 bytes read in 505 ms (22.9 MiB/s)
+35326464 bytes read in 1467 ms (23 MiB/s)
+Moving Image from 0x40080000 to 0x40200000, end=0x42480000
+## Loading init Ramdisk from Legacy Image at 4ff00000 ...
+   Image Name:   uInitrd
+   Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+   Data Size:    12124871 Bytes = 11.6 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 4fa00000
+   Booting using the fdt blob at 0x4fa00000
+Working FDT set to 4fa00000
+   Loading Ramdisk to 4946f000, end 49fff2c7 ... OK
+   Loading Device Tree to 00000000493fb000, end 000000004946efff ... OK
+Working FDT set to 493fb000
+
+Starting kernel ...
+
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+h20pro login: root (automatic login)
+
+[?2004hroot@h20pro:~# 
+[   11.313501] sdiohal:aon_to_ahb haddr 5:[0x146]:0x0
+[   11.313522] sdiohal:aon_to_ahb haddr 5:[0x147]:0x0
+[   11.313597] sdiohal:axi_to_ahb haddr 6:[0x144]:0x0
+[   11.313623] sdiohal:axi_to_ahb haddr 6:[0x145]:0x0
+[   11.313645] sdiohal:axi_to_ahb haddr 6:[0x146]:0x0
+[   11.313667] sdiohal:axi_to_ahb haddr 6:[0x147]:0x0
+[   11.313744] sdiohal:hready_status haddr 7:[0x144]:0x0
+[   11.313769] sdiohal:hready_status haddr 7:[0x145]:0x0
+[   11.313791] sdiohal:hready_status haddr 7:[0x146]:0x0
+[   11.313812] sdiohal:hready_status haddr 7:[0x147]:0x0
+[   11.313818] sdiohal:val:0x0
+[   11.313865] sdiohal:after reset hready status:[0x144]:0x0
+[   11.313886] sdiohal:after reset hready status:[0x145]:0x0
+[   11.313906] sdiohal:after reset hready status:[0x146]:0x0
+[   11.313925] sdiohal:after reset hready status:[0x147]:0x0
+[   11.313930] sdiohal:sdio dump_aon_reg end
+[   11.313935] sdiohal:sdiohal_abort
+[   11.313940] sdiohal:carddump flag set[1]
+[   11.313975] sdiohal:disable rx int for dump
+[    push new, cmdid=0, mstime=0, record_time=0
+[   11.314036] sdiohal:chn8 tx denq new, cmdid=0, mstime=0, record_time=0
+[   11.314049] sdiohal:chn22 rx dispatch new, cmdid=0, mstime=0, record_time=0
+[   11.314061] WCN_ERR: marlin read chip ID fail, ret=-1e/wcnmodem.bin start!
+[   12.420265] WCN_ERR:  sprdwcn_bus_direct_write_dispack: dt write error:-1
+[   12.420330] WCN_ERR: marlin_firmware_write download error
+[   12.420345] WCN_ERR: btwifi_download_firmware firmware write error
+[   14.743081] WCN: st      [0m[31mDOWN           [0m[33m02:00:11:55:0a:1a [0m<NO-CARRIER,BROADCAST,MULTICAST,UP> 
+===MOD
+sprdwl_ng             327680  0
+cfg80211              835584  1 sprdwl_ng
+sprdbt_tty             36864  0
+uwe5622_bsp_sdio      180224  2 sprdbt_tty,sprdwl_ng
+sunxi_addr             16384  2 sprdbt_tty,sprdwl_ng
+rfkill                 24576  4 sprdbt_tty,cfg80211
+===SVC
+active
+[?2004hroot@h20pro:~# se_dt some para not config
+[    8.602439] sdiohal:sdiohal_parse_dt adma_tx:1, adma_rx:1, pwrseq:0, irq type:data, gpio_num:0, blksize:840
+[    8.605266] sdiohal:sdiohal_init ok
+[    8.607097] WCN: marlin_probe ok!
+[    8.631338] WCN: marlin power statey pull up -- need manually set GPIO 
+[   10.638633] sdiohal:sdiohal_scan_card
+[   10.638913] sdiohal:sdiohal_probe: func->class=7, vendor=0xc8a1, device=0x0082, func_num=0x0001, clock=25000000
+[   10.639041] WCN: marlin_scan_finish!
+[   10.639054] sdiomc3:390b:2: probe with driver sdiohal failed with error -1
+[   10.640524] sdiohal:scan end!
+[   10.640537] WCN: then marlin start to download
+[   11.312192] sdiohal err:dt readl fail ret:-110, system_addr=0x4083c208
+[   11.312230] sdiohal:sdio dump_aonus:[0x144]:0x0
+[   11.312466] sdiohal:pmu sdio status:[0x145]:0x0
+[   11.312486] sdiohal:pmu sdio status:[0x146]:0x0
+[   11.312505] sdiohal:pmu sdio status:[0x147]:0x0
+[   11.312525] sdiohal:pmu sdio status:[0x148]:0x0
+[   11.312545] sdiohal:pmu sdio dio status:[0x14e]:0x0
+[   11.312663] sdiohal:pmu sdio status:[0x14f]:0x0
+[   11.312740] sdiohal:cm4d haddr 0:[0x144]:0x0
+[   11.312764] sdiohal:cm4d haddr 0:[0x145]:0x0
+[   11.312787] sdiohal:cm4d haddr 0:[0x146]:0x0
+[   11.312808] sdiohal:cm4d haddr0x0
+[   11.313043] sdiohal:cm4s haddr 2:[0x145]:0x0
+[   11.313065] sdiohal:cm4s haddr 2:[0x146]:0x0
+[   11.313086] sdiohal:cm4s haddr 2:[0x147]:0x0
+[   11.313163] sdiohal:dmaw haddr 3:[0x144]:0x0
+[   11.313190] sdiohal:dmaw haddr 3:[0x145]:0x0
+[   11[?2004hroot@h20pro:~# | head
+[?2004l  0     50000      N            deviceless                      no_connection_id         
+===PINCTRL
+/sys/kernel/debug/pinctrl/300b000.pinctrl/pinmux-pins:pin 202 (PG10): UNCLAIMED
+/sys/kernel/debug/pinctrl/300b000.pinctrl/pins:pin 202 (PG10) 202:300b00[?2004hroot@h20pro:~# 

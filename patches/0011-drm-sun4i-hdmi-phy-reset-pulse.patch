@@ -1,28 +1,46 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Local Debug <debug@localhost>
 Date: Fri, 20 Nov 2026 00:00:00 +0000
-Subject: [PATCH] drm: sun4i: hdmi phy: reset pulse + state dump
+Subject: [PATCH] drm: sun4i: hdmi phy: real reset pulse + state dump
 
-Pulse the PHY reset at probe and dump the external PHY registers.
+The reset core only drives the line on the first deassert(), so an
+assert() without a preceding deassert() is a no-op (and warns).  Deassert
+once, assert to actually pulse the PHY, then deassert again.  This undoes
+whatever the bootloader left in the PHY.
+
+Also dump the external PHY registers after the variant init.
 
 Signed-off-by: Local Debug <debug@localhost>
 ---
 --- a/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
 +++ b/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
-@@ -519,6 +519,12 @@
- {
- 	int ret;
+@@ -1229,6 +1229,25 @@
+ 		return ret;
+ 	}
  
-+	/* Pulse the PHY reset: the bootloader may have left the PHY
-+	 * configured (Android/BSP HDMI init), and a plain deassert does
-+	 * not reset the block.
++	/*
++	 * The bootloader may leave the PHY powered and configured.  The reset
++	 * core only drives the line on the first deassert(), so deassert once
++	 * first, then assert for real to pulse the PHY, and deassert again.
 +	 */
-+	reset_control_assert(phy->rst_phy);
 +	udelay(10);
- 	ret = reset_control_deassert(phy->rst_phy);
++	ret = reset_control_assert(phy->rst_phy);
++	if (ret) {
++		dev_err(phy->dev, "Cannot assert phy reset control: %d\n", ret);
++		return ret;
++	}
++	udelay(10);
++
++	ret = reset_control_deassert(phy->rst_phy);
++	if (ret) {
++		dev_err(phy->dev, "Cannot deassert phy reset control: %d\n", ret);
++		return ret;
++	}
++
+ 	ret = clk_prepare_enable(phy->clk_bus);
  	if (ret) {
- 		dev_err(phy->dev, "Cannot deassert phy reset control: %d\n", ret);
-@@ -550,6 +556,19 @@
+ 		dev_err(phy->dev, "Cannot enable bus clock: %d\n", ret);
+@@ -1254,6 +1273,19 @@
  
  	phy->variant->phy_init(phy);
  

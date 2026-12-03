@@ -1,0 +1,13 @@
+--- a/drivers/net/wireless/uwe5622/unisocwcn/sdio/sdiohal_main.c
++++ b/drivers/net/wireless/uwe5622/unisocwcn/sdio/sdiohal_main.c
+@@ -2098,6 +2098,10 @@
+ 
+ static const struct sdio_device_id sdiohal_ids[] = {
+ 	{SDIO_DEVICE(0, 0)},
++	/* Some UWE5622/AW859A cards report a real CIS (e.g. vendor 0xc8a1,
++	 * function 1 device 0x0082) instead of 0:0. Match any function; the
++	 * probe below rejects everything but function 1. */
++	{SDIO_DEVICE(0xffff, 0xffff)},
+ 	{},
+ };
+ 

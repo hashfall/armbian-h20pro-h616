@@ -1,0 +1,39 @@
+tch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot/boot.scr
+5475 bytes read in 3 ms (1.7 MiB/s)
+## Executing script at 4fc00000
+U-boot loaded from SD
+Boot script loaded from mmc
+244 bytes read in 2 ms (119.1 KiB/s)
+Load fdt: /boot/dtb/allwinner/sun50i-h313-x96q-lpddr3.dtb
+46071 bytes read in 9 ms (4.9 MiB/s)
+Working FDT set to 4fa00000
+4777 bytes read in 9 ms (517.6 KiB/s)
+Applying kernel provided DT fixup script (sun50i-h616-fixup.scr)
+## Executing script at 45000000
+12124935 bytes read in 504 ms (22.9 MiB/s)
+35326464 bytes read in 1467 ms (23 MiB/s)
+Moving Image from 0x40080000 to 0x40200000, end=0x42480000
+## Loading init Ramdisk from Legacy Image at 4ff00000 ...
+   Image Name:   uInitrd
+   Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+   Data Size:    12124871 Bytes = 11.6 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 4fa00000
+   Booting using the fdt blob at 0x4fa00000
+Working FDT set to 4fa00000
+   Loading Ramdisk to 4946f000, end 49fff2c7 ... OK
+   Loading Device Tree to 00000000493fb000, end 000000004946efff ... OK
+Working FDT set to 493fb000
+
+Starting kernel ...
+
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+h20pro login: root (automatic login)
+
+[?2004hroot@h20pro:~# 
+===FIM===

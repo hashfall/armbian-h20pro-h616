@@ -43,9 +43,13 @@ trap 'sync; for d in dev proc sys; do mountpoint -q "$MNT/$d" && umount "$MNT/$d
 grep -q h20pro "$MNT/etc/hostname" || { echo "rootfs nao e o h20pro" >&2; exit 1; }
 
 DEBS="$BUILD/output/debs"
-[ -e "$DEBS"/linux-image-*.deb ] || DEBS="$ROOT/artifacts"
+ls "$DEBS"/linux-image-*.deb >/dev/null 2>&1 || DEBS="$ROOT/artifacts"
 mkdir -p "$MNT/tmp/debs"
-cp -f "$DEBS"/linux-image-*.deb "$DEBS"/linux-dtb-*.deb "$MNT/tmp/debs/"
+rm -f "$MNT/tmp/debs"/*.deb
+IMG_DEB=$(ls -t "$DEBS"/linux-image-*.deb | head -1)
+DTB_DEB=$(ls -t "$DEBS"/linux-dtb-*.deb | head -1)
+echo "usando: $(basename "$IMG_DEB")"
+cp -f "$IMG_DEB" "$DTB_DEB" "$MNT/tmp/debs/"
 ls -lh "$MNT/tmp/debs"
 
 # binfmt estatico: garante execucao aarch64 dentro do chroot
@@ -63,7 +67,8 @@ export DEBIAN_FRONTEND=noninteractive
 dpkg -i /tmp/debs/*.deb && rm -f /tmp/debs/*.deb
 '
 
-VER=$(basename "$(ls "$MNT"/boot/vmlinuz-6.18.* | head -1)" | sed 's/^vmlinuz-//')
+VER=$(basename "$(ls "$MNT"/boot/vmlinuz-6.18.* | sort -V | tail -1)" | sed 's/^vmlinuz-//')
+echo "kernel mais recente no SD: $VER"
 TD="$MNT/boot/dtb-$VER/allwinner/sun50i-h313-x96q-lpddr3.dtb"
 [ -f "$TD" ] && cp -f "$TD" "$TD.bak"
 [ -d "$(dirname "$TD")" ] || { echo "DTB de destino nao existe: $TD" >&2; exit 1; }

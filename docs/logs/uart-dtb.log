@@ -1,0 +1,122 @@
+
+[?2004l[?2004hroot@h20pro:~# 
+[?2004l[?2004hroot@h20pro:~# stty -echo; rm -f /tmp/dtb.b64; cat > /tmp/dtb.b64
+[?2004l[?2004hroot@h20pro:~# [?2004l
+7dd1c68906c471cc012554df4705a54f60d5c4220fa365168550b04990c6b9a5  /tmp/new.dtb
+INFO: task rfkill:585 blocked for more than 120 seconds.
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+      Tainted: G           O        6.18.65-current-sunxi64 #1
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+task:rfkill          state:D
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ stack:0     pid:585   tgid:585   ppid:1      task_flags:0x400100 flags:0x00000008
+Call trace:
+ __switch_to+0xd0/0x188 (T)
+ __schedule+0x324/0xb08
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ schedule+0x38/0xd8
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ schedule_preempt_disabled+0x28/0x50
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ __mutex_lock.constprop.0+0x4f0/0xc50
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ __mutex_lock_slowpath+0x18/0x28
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ mutex_lock+0x4c/0x60
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ rfkill_fop_open+0xa8/0x1d0 [rfkill]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ misc_open+0xe8/0x1a0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ chrdev_open+0xa0/0x200
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ do_dentry_open+0x13c/0x4c8
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ vfs_open+0x30/0xf0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ path_openat+0x764/0xfe0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ do_filp_open+0x98/0x140
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ do_sys_openat2+0x88/0xe0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ __arm64_sys_openat+0x54/0x90
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ invoke_syscall.constprop.0+0x50/0xc0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ do_el0_svc+0x44/0xc0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ el0_svc+0x3c/0x178
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ el0t_64_sync_handler+0x98/0xe0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ el0t_64_sync+0x170/0x178
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+INFO: task rfkill:585 is blocked on a mutex likely owned by task systemd-rfkill:284.
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+-rw-r--r-- 1 rootask:systemd-rfkill  state:R
+t root 46071 Novsdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ 13 05:25 /boot/  running task    
+dtb-6.18.65-currsdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ent-sunxi64/allwinner/sun50i-h31 stack:0     pid:284   tgid:284   ppid:1      task_flags:0x400100 flags:0x00000019
+3-x96q-lpddr3.dtb
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+Call trace:
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ __switch_to+0xd0/0x188 (T)
+ 0x0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ vprintk_default+0x3c/0x50
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ vprintk+0x2c/0x40
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ _printk+0x50/0x60
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ sdiohal_runtime_put+0xe4/0x138 [uwe5622_bsp_sdio]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ sdio_runtime_put+0x14/0x28 [uwe5622_bsp_sdio]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ sprdwcn_bus_runtime_put.isra.0+0x1c/0x30 [uwe5622_bsp_sdio]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ marlin_set_power+0x334/0x758 [uwe5622_bsp_sdio]
+ start_marlin+0xcc/0xe8 [uwe5622_bsp_sdio]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ bluetooth_set_power+0x44/0xf0 [sprdbt_tty]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ rfkill_set_block+0x94/0x180 [rfkill]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ rfkill_fop_write+0x1f8/0x220 [rfkill]
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ vfs_write+0xc4/0x360
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ ksys_write+0xc8/0xf0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ __arm64_sys_write+0x20/0x30
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ invoke_syscall.constprop.0+0x50/0xc0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ do_el0_svc+0x44/0xc0
+sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+ el0_svc+0x3c/0x178
+ el0t_64_sync_handler+0x98/0xe0
+ el0t_64_sync+0x170/0x178
+Kernel panic - not syncing: hung_task: blocked tasks
+CPU: 3 UID: 0 PID: 42 Comm: khungtaskd Tainted: G           O        6.18.65-current-sunxi64 #1 PREEMPT 
+Tainted: [O]=OOT_MODULE
+Hardware name: X96Q TV-Box LPDDR3 (DT)
+Call trace:
+ show_stack+0x1c/0x30 (C)
+ dump_stack_lvl+0x5c/0x78
+ dump_stack+0x14/0x1c
+ vpanic+0xfc/0x2b8
+ trace_suspend_resume+0x0/0x90
+ watchdog+0x210/0x7b0
+ kthread+0x134/0x1f8
+ ret_from_fork+0x10/0x20
+SMP: stopping secondary CPUs
+Kernel Offset: disabled
+CPU features: 0x000000,00000000,40004000,0400401b
+Memory Limit: none
+---[ end Kernel panic - not syncing: hung_task: blocked tasks ]---

@@ -762,7 +762,7 @@
 			pinctrl-names = "default";
 			pinctrl-0 = <0x1f>;
 			status = "okay";
-			max-frequency = <0x17d7840>;
+			max-frequency = <0x61a80>;
 			cap-sd-highspeed;
 			cap-mmc-highspeed;
 			mmc-ddr-3_3v;
@@ -772,6 +772,7 @@
 			vmmc-supply = <0x1e>;
 			vqmmc-supply = <0x20>;
 			mmc-pwrseq = <0x21>;
+			post-power-on-delay-ms = <0x14>;
 			bus-width = <0x04>;
 			non-removable;
 			phandle = <0x82>;
@@ -811,6 +812,12 @@
 			phandle = <0x84>;
 		};
 
+		uwe-bsp {
+			compatible = "unisoc,uwe_bsp";
+			sdhci-name = <&mmc1>;
+			unisoc,btwf-file-name = "/lib/firmware/wcnmodem.bin";
+		};
+
 		uart0: serial@5000000 {
 			compatible = "snps,dw-apb-uart";
 			reg = <0x5000000 0x400>;
@@ -842,17 +849,6 @@
 			pinctrl-0 = <0x26 0x27>;
 			uart-has-rtscts;
 			phandle = <0x86>;
-
-			bluetooth {
-				compatible = "brcm,bcm43438-bt";
-				clocks = <0x13 0x01>;
-				clock-names = "lpo";
-				vbat-supply = <0x1e>;
-				vddio-supply = <0x1e>;
-				device-wakeup-gpios = <0x28 0x00 0x06 0x00>;
-				host-wakeup-gpios = <0x28 0x00 0x05 0x00>;
-				shutdown-gpios = <0x28 0x00 0x04 0x00>;
-			};
 		};
 
 		uart2: serial@5000800 {
@@ -1975,10 +1971,9 @@
 	reg_vcc_wifi: reg_vcc_wifi {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc-wifi";
-		regulator-min-microvolt = <0x325aa0>;
-		regulator-max-microvolt = <0x325aa0>;
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-max-microvolt = <0x1b7740>;
 		gpio = <0x22 0x06 0x12 0x00>;
-		regulator-always-on;
 		enable-active-high;
 		status = "okay";
 		phandle = <0x20>;
@@ -1987,9 +1982,11 @@
 	wifi_pwrseq: wifi-pwrseq {
 		compatible = "mmc-pwrseq-simple";
 		clocks = <0x13 0x01>;
-		clock-names = "osc32k-out";
-		reset-gpios = <0x22 0x06 0x12 0x01>;
-		post-power-on-delay-ms = <0xc8>;
+		clock-names = "ext_clock";
+		pinctrl-names = "default";
+		pinctrl-0 = <0x7f>;
+		reset-gpios = <0x22 0x06 0x13 0x01>;
+		post-power-on-delay-ms = <0x3e8>;
 		phandle = <0x21>;
 	};
 

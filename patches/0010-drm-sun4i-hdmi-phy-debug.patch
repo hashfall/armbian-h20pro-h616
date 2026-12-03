@@ -9,7 +9,7 @@ Signed-off-by: Local Debug <debug@localhost>
 ---
 --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
 +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi.c
-@@ -1357,7 +1357,10 @@
+@@ -1357,10 +1357,40 @@
  		    HDMI_PHY_I2CM_DATAO_0_ADDR);
  	hdmi_writeb(hdmi, HDMI_PHY_I2CM_OPERATION_ADDR_WRITE,
  		    HDMI_PHY_I2CM_OPERATION_ADDR);
@@ -21,7 +21,37 @@ Signed-off-by: Local Debug <debug@localhost>
  }
  EXPORT_SYMBOL_GPL(dw_hdmi_phy_i2c_write);
  
-@@ -1544,15 +1547,30 @@
++static u16 dw_hdmi_phy_i2c_read(struct dw_hdmi *hdmi, unsigned char addr)
++{
++	hdmi_writeb(hdmi, 0xFF, HDMI_IH_I2CMPHY_STAT0);
++	hdmi_writeb(hdmi, addr, HDMI_PHY_I2CM_ADDRESS_ADDR);
++	hdmi_writeb(hdmi, HDMI_PHY_I2CM_OPERATION_ADDR_READ,
++		    HDMI_PHY_I2CM_OPERATION_ADDR);
++	if (!hdmi_phy_wait_i2c_done(hdmi, 1000))
++		return 0xffff;
++	return (hdmi_readb(hdmi, HDMI_PHY_I2CM_DATAI_1_ADDR) << 8) |
++	       hdmi_readb(hdmi, HDMI_PHY_I2CM_DATAI_0_ADDR);
++}
++
++static void dw_hdmi_phy_dump(struct dw_hdmi *hdmi, const char *tag)
++{
++	dev_info(hdmi->dev,
++		 "PHY %s: 00=%04x 05=%04x 06=%04x 09=%04x 0e=%04x 10=%04x 13=%04x 17=%04x\n",
++		 tag,
++		 dw_hdmi_phy_i2c_read(hdmi, 0x00),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x05),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x06),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x09),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x0e),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x10),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x13),
++		 dw_hdmi_phy_i2c_read(hdmi, 0x17));
++}
++
+ /* Filter out invalid setups to avoid configuring SCDC and scrambling */
+ static bool dw_hdmi_support_scdc(struct dw_hdmi *hdmi,
+ 				 const struct drm_display_info *display)
+@@ -1555,15 +1585,30 @@
  	dw_hdmi_phy_gen2_txpwron(hdmi, 1);
  	dw_hdmi_phy_gen2_pddq(hdmi, 0);
  
@@ -54,41 +84,25 @@ Signed-off-by: Local Debug <debug@localhost>
  	if (!val) {
  		dev_err(hdmi->dev, "PHY PLL failed to lock\n");
  		return -ETIMEDOUT;
-@@ -1567,6 +1585,18 @@
-  * information the DWC MHL PHY has the same register layout and is thus also
-  * supported by this function.
-  */
-+static u16 dw_hdmi_phy_i2c_read(struct dw_hdmi *hdmi, unsigned char addr)
-+{
-+	hdmi_writeb(hdmi, 0xFF, HDMI_IH_I2CMPHY_STAT0);
-+	hdmi_writeb(hdmi, addr, HDMI_PHY_I2CM_ADDRESS_ADDR);
-+	hdmi_writeb(hdmi, HDMI_PHY_I2CM_OPERATION_ADDR_READ,
-+		    HDMI_PHY_I2CM_OPERATION_ADDR);
-+	if (!hdmi_phy_wait_i2c_done(hdmi, 1000))
-+		return 0xffff;
-+	return (hdmi_readb(hdmi, HDMI_PHY_I2CM_DATAI_1_ADDR) << 8) |
-+	       hdmi_readb(hdmi, HDMI_PHY_I2CM_DATAI_0_ADDR);
-+}
-+
- static int hdmi_phy_configure_dwc_hdmi_3d_tx(struct dw_hdmi *hdmi,
- 		const struct dw_hdmi_plat_data *pdata,
- 		unsigned long mpixelclock)
-@@ -1616,6 +1646,16 @@
- 	dw_hdmi_phy_i2c_write(hdmi, HDMI_3D_TX_PHY_CKCALCTRL_OVERRIDE,
- 			      HDMI_3D_TX_PHY_CKCALCTRL);
+@@ -1664,6 +1709,8 @@
+ 		return ret;
+ 	}
  
-+	dev_info(hdmi->dev,
-+		 "PHY readback: 00=%04x 05=%04x 06=%04x 09=%04x 0e=%04x 10=%04x 13=%04x\n",
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_PWRCTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_CKCALCTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_CPCE_CTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_CKSYMTXCTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_VLEVCTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_CURRCTRL),
-+		 dw_hdmi_phy_i2c_read(hdmi, HDMI_3D_TX_PHY_PLLPHBYCTRL));
++	dw_hdmi_phy_dump(hdmi, "readback");
 +
- 	return 0;
+ 	/* Wait for resuming transmission of TMDS clock and data */
+ 	if (mtmdsclock > HDMI14_MAX_TMDSCLK)
+ 		msleep(100);
+--- a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
++++ b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
+@@ -22,6 +22,8 @@
+ 	struct sun8i_dw_hdmi *hdmi = encoder_to_sun8i_dw_hdmi(encoder);
+ 
+ 	clk_set_rate(hdmi->clk_tmds, mode->crtc_clock * 1000);
++	dev_info(hdmi->dev, "TMDS clock: requested=%u actual=%lu\n",
++		 mode->crtc_clock * 1000, clk_get_rate(hdmi->clk_tmds));
  }
  
+ static const struct drm_encoder_helper_funcs
 -- 
 2.51.0

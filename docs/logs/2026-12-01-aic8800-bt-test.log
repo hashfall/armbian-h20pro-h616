@@ -1,0 +1,79 @@
+disabled
+0: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+hci0:	Type: Primary  Bus: UART
+	BD Address: 0B:3B:22:AC:88:20  ACL MTU: 251:14  SCO MTU: 0:0
+	UP RUNNING 
+	RX bytes:302 acl:0 sco:0 events:25 errors:0
+	TX bytes:136 acl:0 sco:0 commands:25 errors:0
+	Features: 0x00 0x00 0x00 0x00 0x60 0x00 0x00 0x00
+	Packet type: DM1 DH1 HV1 
+	Link policy: 
+	Link mode: PERIPHERAL ACCEPT 
+Index list with 1 item
+hci0:	Primary controller
+	addr 0B:3B:22:AC:88:20 version 13 manufacturer 2875 class 0x000000
+	supported settings: powered connectable discoverable bondable le advertising secure-conn debug-keys privacy static-addr phy-configuration cis-central cis-peripheral iso-broadcaster sync-receiver 
+	current settings: powered le secure-conn cis-central cis-peripheral iso-broadcaster sync-receiver 
+	name h20pro
+	short name 
+Controller 0B:3B:22:AC:88:20 (public)
+	Manufacturer: 0x0b3b (2875)
+	Version: 0x0d (13)
+	Name: h20pro
+	Alias: h20pro
+	Class: 0x00000000 (0)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: no
+	UUID: Generic Attribute Profile (00001801-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Access Profile    (00001800-0000-1000-8000-00805f9b34fb)
+	UUID: SIM Access                (0000112d-0000-1000-8000-00805f9b34fb)
+	UUID: PnP Information           (00001200-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control Target (0000110c-0000-1000-8000-00805f9b34fb)
+	UUID: A/V Remote Control        (0000110e-0000-1000-8000-00805f9b34fb)
+	UUID: Device Information        (0000180a-0000-1000-8000-00805f9b34fb)
+	Modalias: usb:v1D6Bp0246d0552
+	Discovering: no
+	Roles: central
+	Roles: peripheral
+Advertising Features:
+	ActiveInstances: 0x00 (0)
+	SupportedInstances: 0x10 (16)
+	SupportedIncludes: tx-power
+	SupportedIncludes: appearance
+	SupportedIncludes: local-name
+	SupportedSecondaryChannels: 1M
+	SupportedSecondaryChannels: 2M
+	SupportedSecondaryChannels: Coded
+	SupportedCapabilities.MinTxPower: 0xfffffff7 (-9)
+	SupportedCapabilities.MaxTxPower: 0x000b (11)
+	SupportedCapabilities.MaxAdvLen: 0xfb (251)
+	SupportedCapabilities.MaxScnRspLen: 0xfb (251)
+	SupportedFeatures: CanSetTxPower
+	SupportedFeatures: HardwareOffload
+SetDiscoveryFilter success
+hci0 type 6 discovering on
+Discovery started
+[[0;93mCHG[0m] Controller 0B:3B:22:AC:88:20 Discovering: yes
+[[0;92mNEW[0m] Device 40:ED:98:1F:02:32 40-ED-98-1F-02-32
+[[0;92mNEW[0m] Device 64:29:25:1A:32:2C 64-29-25-1A-32-2C
+[[0;92mNEW[0m] Device 7B:E0:8D:4C:B2:10 7B-E0-8D-4C-B2-10
+[[0;92mNEW[0m] Device 73:10:B8:CA:91:97 73-10-B8-CA-91-97
+Device 73:10:B8:CA:91:97 73-10-B8-CA-91-97
+Device 7B:E0:8D:4C:B2:10 7B-E0-8D-4C-B2-10
+Device 64:29:25:1A:32:2C 64-29-25-1A-32-2C
+Device 40:ED:98:1F:02:32 40-ED-98-1F-02-32
+[  278.122212] Bluetooth: HCI UART protocol QCA registered
+[  278.122222] Bluetooth: HCI UART protocol AG6XX registered
+[  278.122385] Bluetooth: HCI UART protocol Marvell registered
+[  278.533958] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[  278.533989] Bluetooth: BNEP filters: protocol multicast
+[  278.534012] Bluetooth: BNEP socket layer initialized
+[  278.547771] Bluetooth: MGMT ver 1.23
+[  278.571494] Bluetooth: RFCOMM TTY layer initialized
+[  278.571559] Bluetooth: RFCOMM socket layer initialized
+[  278.571604] Bluetooth: RFCOMM ver 1.11

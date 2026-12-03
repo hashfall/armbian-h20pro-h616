@@ -1,0 +1,79 @@
+
+U-Boot SPL 2026.10_armbian-2026.10-S5508-P993f-H5c9e-V8c99-Bd800-R448a (Nov 13 2026 - 01:06:05 +0000)
+DRAM: 1024 MiB
+Trying to boot from MMC1
+NOTICE:  BL31: v2.14.11(debug):armbian
+NOTICE:  BL31: Built : 01:05:46, Nov 13 2026
+NOTICE:  BL31: Detected Allwinner H616 SoC (1823)
+NOTICE:  BL31: Found U-Boot DTB at 0x4a0b8590, model: hechuang,x96q LPDDR3
+INFO:    ARM GICv2 driver initialized
+INFO:    Configuring SPC Controller
+INFO:    Probing for PMIC on I2C:
+INFO:    PMIC: found AXP313
+INFO:    BL31: Platform setup done
+INFO:    BL31: Initializing runtime services
+INFO:    BL31: cortex_a53: CPU workaround for erratum 855873 was applied
+INFO:    BL31: cortex_a53: CPU workaround for erratum 1530924 was applied
+INFO:    PSCI: Suspend is unavailable
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0x4a000000
+INFO:    SPSR = 0x3c9
+INFO:    Changed devicetree.
+
+
+U-Boot 2026.10_armbian-2026.10-S5508-P993f-H5c9e-V8c99-Bd800-R448a (Nov 13 2026 - 01:06:05 +0000) Allwinner Technology
+
+CPU:   Allwinner H616 (SUN50I)
+Model: hechuang,x96q LPDDR3
+DRAM:  1 GiB
+Core:  67 devices, 19 uclasses, devicetree: separate
+WDT:   Not starting watchdog@30090a0
+MMC:   mmc@4020000: 0, mmc@4021000: 3, mmc@4022000: 1
+Loading Environment from FAT...Unable to use mmc 0:1...
+In:    serial@5000000
+Out:   serial@5000000
+Err:   serial@5000000
+No USB device found
+Net:   No ethernet found.
+starting USB...
+No USB controllers found
+       scanning usb for storage devices... 0 Storage Device(s) found
+[2KHit any key to stop autoboot: 1[2KHit any key to stop autoboot: 0
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot/boot.scr
+5475 bytes read in 3 ms (1.7 MiB/s)
+## Executing script at 4fc00000
+U-boot loaded from SD
+Boot script loaded from mmc
+244 bytes read in 2 ms (119.1 KiB/s)
+Load fdt: /boot/dtb/allwinner/sun50i-h313-x96q-lpddr3.dtb
+46075 bytes read in 8 ms (5.5 MiB/s)
+Working FDT set to 4fa00000
+4777 bytes read in 10 ms (465.8 KiB/s)
+Applying kernel provided DT fixup script (sun50i-h616-fixup.scr)
+## Executing script at 45000000
+12124935 bytes read in 505 ms (22.9 MiB/s)
+35326464 bytes read in 1465 ms (23 MiB/s)
+Moving Image from 0x40080000 to 0x40200000, end=0x42480000
+## Loading init Ramdisk from Legacy Image at 4ff00000 ...
+   Image Name:   uInitrd
+   Image Type:   AArch64 Linux RAMDisk Image (gzip compressed)
+   Data Size:    12124871 Bytes = 11.6 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 4fa00000
+   Booting using the fdt blob at 0x4fa00000
+Working FDT set to 4fa00000
+   Loading Ramdisk to 4946f000, end 49fff2c7 ... OK
+   Loading Device Tree to 00000000493fb000, end 000000004946efff ... OK
+Working FDT set to 493fb000
+
+Starting kernel ...
+
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+h20pro login: root (automatic login)
+
+[?2004hroot@h20pro:~# 

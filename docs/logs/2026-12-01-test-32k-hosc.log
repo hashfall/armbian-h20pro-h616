@@ -1,0 +1,25 @@
+== antes
+LOSC_OUT_GATING=0x00000001 src=0 gate=1 div750=0
+LOSC_OUT_GATING=0x00010005 src=2 gate=1 div750=1
+== power cycle do mmc1
+LOSC_OUT_GATING=0x00010004 src=2 gate=0 div750=1
+LOSC_OUT_GATING=0x00010005 src=2 gate=1 div750=1
+[ 1236.405352] mmc3: card 390b removed
+[ 1238.649642] sunxi-mmc 4021000.mmc: allocated mmc-pwrseq
+[ 1239.732171] sunxi-mmc 4021000.mmc: initialized, max. request size: 16384 KB, uses new timings mode
+[ 1239.785987] mmc3: new high speed SDIO card at address 390b
+mmc3:390b:1
+mmc3:390b:2
+== chip ID
+[ 1243.998735] sdiodiag: enable_func=0 timing=2 width=2 clock=400000 cccr_hs=1
+[ 1243.999921] sdiodiag: regs clkcr=0x00010000 tmout=0xffffffff ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1243.999950] sdiodiag: === rapido (tmout=0x04000040) ===
+[ 1244.657722] sdiodiag: q              clk=  400000 actual=  400000 cccr=67 err=-110 id=0xffffffff t=657202us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1245.315618] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1245.447481] sdiodiag: q              clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=131539us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1246.105071] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1246.116246] sdiodiag: q              clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=10813us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1246.773947] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1247.432161] sdiodiag: final          clk=  400000 actual=  400000 cccr=67 err=-110 id=0xffffffff t=657353us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1248.090112] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1248.090138] sdiodiag: restaurado clock=400000 timing=2; chip id final: FALHOU

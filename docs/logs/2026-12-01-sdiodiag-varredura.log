@@ -1,0 +1,168 @@
+[  820.117045] sdiodiag: loading out-of-tree module taints kernel.
+[  820.139549] sdiodiag: enable_func=0 timing=2 width=2 clock=400000 cccr_hs=1
+[  820.140229] sdiodiag: regs clkcr=0x00010000 tmout=0xffffffff ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[  820.140252] sdiodiag: === fase 1: clock ===
+[  862.085836] sdiodiag: base           clk=  400000 actual=  400000 cccr=67 err=-110 id=0xffffffff t=41945031us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[  904.031464] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[  920.810093] sdiodiag: base           clk= 1000000 actual= 1000000 cccr=67 err=-110 id=0xffffffff t=16778222us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[  962.755511] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[  971.145142] sdiodiag: base           clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8389256us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1013.090522] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1016.446672] sdiodiag: base           clk= 5000000 actual= 5000000 cccr=67 err=-110 id=0xffffffff t=3355804us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1058.392839] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1059.791609] sdiodiag: base           clk=12000000 actual=12000000 cccr=67 err=-110 id=0xffffffff t=1398339us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1101.736817] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.408473] sdiodiag: base           clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671358us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.451721] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.452601] sdiodiag: base           clk=50000000 actual=50000000 cccr=67 err=-110 id=0xffffffff t=539us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.495789] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.495814] sdiodiag: === fase 2: drive/fases a 2 MHz e 25 MHz ===
+[ 1102.504951] sdiodiag: d2-dl0-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8766us ntsr=0x81710000 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.548191] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.557340] sdiodiag: d2-dl0-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8768us ntsr=0x81710100 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.600590] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.609740] sdiodiag: d2-dl0-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8769us ntsr=0x81710200 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.653039] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.662199] sdiodiag: d2-dl0-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8782us ntsr=0x81710300 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.705506] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.714644] sdiodiag: d2-dl1-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8763us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.757965] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.767072] sdiodiag: d2-dl1-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8751us ntsr=0x81710100 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.810349] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.819525] sdiodiag: d2-dl1-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8808us ntsr=0x81710200 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.862763] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.871930] sdiodiag: d2-dl1-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8797us ntsr=0x81710300 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.915194] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.924411] sdiodiag: d2-dl2-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8781us ntsr=0x81710000 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1102.967682] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1102.976817] sdiodiag: d2-dl2-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8759us ntsr=0x81710100 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.020071] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.029212] sdiodiag: d2-dl2-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8768us ntsr=0x81710200 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.072461] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.081606] sdiodiag: d2-dl2-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8774us ntsr=0x81710300 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.124890] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.134023] sdiodiag: d2-dl3-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8759us ntsr=0x81710000 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.177296] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.186426] sdiodiag: d2-dl3-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8756us ntsr=0x81710100 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.229729] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.238864] sdiodiag: d2-dl3-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8762us ntsr=0x81710200 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.282166] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.291343] sdiodiag: d2-dl3-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8803us ntsr=0x81710300 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1103.334654] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.343777] sdiodiag: d3-dl0-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8753us ntsr=0x81710000 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.387024] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.396226] sdiodiag: d3-dl0-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8794us ntsr=0x81710100 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.439483] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.448652] sdiodiag: d3-dl0-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8764us ntsr=0x81710200 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.491892] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.501006] sdiodiag: d3-dl0-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8741us ntsr=0x81710300 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.544237] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.553348] sdiodiag: d3-dl1-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8734us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.596582] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.605712] sdiodiag: d3-dl1-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8752us ntsr=0x81710100 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.649003] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1103.658160] sdiodiag: d3-dl1-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8768us ntsr=0x81710200 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1103.701512] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1112.091170] sdiodiag: d3-dl1-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8389258us ntsr=0x81710300 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1112.134569] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1112.143777] sdiodiag: d3-dl2-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8828us ntsr=0x81710000 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1112.187027] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.576633] sdiodiag: d3-dl2-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8389225us ntsr=0x81710100 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.619896] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.629030] sdiodiag: d3-dl2-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8760us ntsr=0x81710200 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.672296] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.681424] sdiodiag: d3-dl2-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8754us ntsr=0x81710300 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.724675] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.733797] sdiodiag: d3-dl3-ph0     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8754us ntsr=0x81710000 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.777115] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.786261] sdiodiag: d3-dl3-ph1     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8776us ntsr=0x81710100 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.829624] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.838755] sdiodiag: d3-dl3-ph2     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8760us ntsr=0x81710200 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.882073] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.891223] sdiodiag: d3-dl3-ph3     clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8778us ntsr=0x81710300 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1120.934572] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.934594] sdiodiag: 2000000 Hz: algum ok=0
+[ 1120.935861] sdiodiag: d2-dl0-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=930us ntsr=0x81710000 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1120.979158] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1120.980623] sdiodiag: d2-dl0-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=1063us ntsr=0x81710100 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.023875] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.025052] sdiodiag: d2-dl0-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=839us ntsr=0x81710200 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.068212] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.069414] sdiodiag: d2-dl0-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=864us ntsr=0x81710300 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.112566] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.113756] sdiodiag: d2-dl1-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=841us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.156933] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.158106] sdiodiag: d2-dl1-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=841us ntsr=0x81710100 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.201327] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.202497] sdiodiag: d2-dl1-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=836us ntsr=0x81710200 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.245710] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.246873] sdiodiag: d2-dl1-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=834us ntsr=0x81710300 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.290104] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.291319] sdiodiag: d2-dl2-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=884us ntsr=0x81710000 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.334552] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.335818] sdiodiag: d2-dl2-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=928us ntsr=0x81710100 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.379058] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.380357] sdiodiag: d2-dl2-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=956us ntsr=0x81710200 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.423630] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.424790] sdiodiag: d2-dl2-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=828us ntsr=0x81710300 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.467917] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.469076] sdiodiag: d2-dl3-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=826us ntsr=0x81710000 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.512221] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1121.513401] sdiodiag: d2-dl3-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=849us ntsr=0x81710100 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1121.556541] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1122.228250] sdiodiag: d2-dl3-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671377us ntsr=0x81710200 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1122.271590] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1122.272965] sdiodiag: d2-dl3-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=960us ntsr=0x81710300 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1122.316252] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1122.987992] sdiodiag: d3-dl0-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671369us ntsr=0x81710000 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1123.031194] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1123.032523] sdiodiag: d3-dl0-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=921us ntsr=0x81710100 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1123.075763] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1123.747502] sdiodiag: d3-dl0-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671402us ntsr=0x81710200 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1123.790728] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1123.792002] sdiodiag: d3-dl0-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=931us ntsr=0x81710300 drvdl=0x00000000 samp=0x00000080 pgdrv=0x55555fff
+[ 1123.835244] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1124.507010] sdiodiag: d3-dl1-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671329us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1124.550316] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1124.551528] sdiodiag: d3-dl1-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=881us ntsr=0x81710100 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1124.594724] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1124.595978] sdiodiag: d3-dl1-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=919us ntsr=0x81710200 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1124.639174] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1125.310939] sdiodiag: d3-dl1-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671363us ntsr=0x81710300 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555fff
+[ 1125.354254] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1125.355452] sdiodiag: d3-dl2-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=868us ntsr=0x81710000 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1125.398689] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.070396] sdiodiag: d3-dl2-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671372us ntsr=0x81710100 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1126.113705] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.785435] sdiodiag: d3-dl2-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671381us ntsr=0x81710200 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1126.828656] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.829839] sdiodiag: d3-dl2-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=840us ntsr=0x81710300 drvdl=0x00020000 samp=0x00000080 pgdrv=0x55555fff
+[ 1126.873046] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.874216] sdiodiag: d3-dl3-ph0     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=833us ntsr=0x81710000 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1126.917423] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.918636] sdiodiag: d3-dl3-ph1     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=882us ntsr=0x81710100 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1126.961889] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1126.963075] sdiodiag: d3-dl3-ph2     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=841us ntsr=0x81710200 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1127.006320] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1127.678043] sdiodiag: d3-dl3-ph3     clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=671378us ntsr=0x81710300 drvdl=0x00030000 samp=0x00000080 pgdrv=0x55555fff
+[ 1127.721438] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1127.721467] sdiodiag: 25000000 Hz: algum ok=0
+[ 1127.721483] sdiodiag: === fase 3: timing legacy ===
+[ 1127.721843] sdiodiag: CCCR_SPEED=0x03 err=0
+[ 1169.668122] sdiodiag: legacy         clk=  400000 actual=  400000 cccr=67 err=-110 id=0xffffffff t=41945127us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1169.711730] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1186.490324] sdiodiag: legacy         clk= 1000000 actual= 1000000 cccr=67 err=-110 id=0xffffffff t=16778171us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1186.533745] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1186.542869] sdiodiag: legacy         clk= 2000000 actual= 2000000 cccr=67 err=-110 id=0xffffffff t=8738us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1186.586151] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1186.590155] sdiodiag: legacy         clk= 5000000 actual= 5000000 cccr=67 err=-110 id=0xffffffff t=3657us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1186.633402] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1188.032104] sdiodiag: legacy         clk=12000000 actual=12000000 cccr=67 err=-110 id=0xffffffff t=1398386us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1188.075306] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1188.076676] sdiodiag: legacy         clk=25000000 actual=25000000 cccr=67 err=-110 id=0xffffffff t=974us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1188.119998] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1188.456151] sdiodiag: legacy         clk=50000000 actual=50000000 cccr=67 err=-110 id=0xffffffff t=335800us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1188.499375] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1188.543692] sdiodiag: final          clk=  400000 actual=  400000 cccr=67 err=-110 id=0xffffffff t=42865us ntsr=0x81710000 drvdl=0x00010000 samp=0x00000080 pgdrv=0x55555aaa
+[ 1188.587221] sdiodiag:   recuperacao 400k err=-110 id=0xffffffff
+[ 1188.587245] sdiodiag: restaurado clock=400000 timing=2; chip id final: FALHOU

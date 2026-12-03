@@ -1,0 +1,82 @@
+== root: /dev/mmcblk2p1
+nenhum driver wifi carregado
+aic_powerlimit_8800d80.txt
+aic_userconfig_8800d80.txt
+fmacfw_8800d80_h_u02.bin
+fmacfw_8800d80_h_u02_ipc.bin
+fmacfw_8800d80_u02.bin
+fmacfw_8800d80_u02_ipc.bin
+fmacfwbt_8800d80_h_u02.bin
+fmacfwbt_8800d80_u02.bin
+fw_adid_8800d80_u02.bin
+fw_patch_8800d80_u02.bin
+fw_patch_8800d80_u02_ext0.bin
+fw_patch_8800d80_u04.bin
+fw_patch_table_8800d80_u02.bin
+fw_patch_table_8800d80_u04.bin
+lmacfw_rf_8800d80_u02.bin
+
+cfg80211,aic8800_bsp
+== insmod bsp
+== insmod fdrv
+rc=0
+[ 1461.460784] aicbsp_init
+[ 1461.460815] RELEASE_DATE:2026_0123_5f7be68d
+[ 1461.460820] aicbsp_resv_mem_init 
+[ 1463.542537] aicbsp: aicbsp_set_subsys, subsys: AIC_WIFI, state to: 1
+[ 1463.542574] aicbsp: aicbsp_set_subsys, power state change to 1 dure to AIC_WIFI
+[ 1463.542580] aicbsp: aicbsp_platform_power_on
+[ 1463.560841] aicbsp: aicbsp_sdio_probe:1 vid:0xC8A1  did:0x0082
+[ 1463.562115] aicbsp: aicbsp_sdio_probe:2 vid:0xC8A1  did:0x0182
+[ 1463.562159] aicbsp: aicbsp_sdio_probe after replace:1
+[ 1463.562171] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+[ 1463.562178] aicbsp: aicwf_sdio_reg_init
+[ 1463.573679] rwnx_load_firmware :firmware path = /lib/firmware/aic8800_fw/SDIO/aic8800D80/fw_patch_table_8800d80_u02.bin  
+[ 1463.573920] file md5:54b15ce88b3b9ba14bf961e6f90839fc
+[ 1463.574042] rwnx_plat_bin_fw_upload_android
+[ 1463.574051] rwnx_load_firmware :firmware path = /lib/firmware/aic8800_fw/SDIO/aic8800D80/fw_adid_8800d80_u02.bin  
+[ 1463.574120] file md5:f546881a81b960d89a672578eb45a809
+[ 1463.598271] rwnx_plat_bin_fw_upload_android
+[ 1463.598303] rwnx_load_firmware :firmware path = /lib/firmware/aic8800_fw/SDIO/aic8800D80/fw_patch_8800d80_u02.bin  
+[ 1463.598926] file md5:f5400db1d64e0150c3232eb53e7f78b6
+[ 1463.982642] rwnx_plat_bin_fw_upload_android
+[ 1463.982686] rwnx_load_firmware :firmware path = /lib/firmware/aic8800_fw/SDIO/aic8800D80/fw_patch_8800d80_u02_ext0.bin  
+[ 1463.983376] file md5:6fcbe60f7bcf7bc39bdf6e9c3fb7f1d8
+[ 1464.768019] aicbt_patch_table_load bt btmode[3]:5 
+[ 1464.768060] aicbt_patch_table_load bt uart_baud[3]:1500000 
+[ 1464.768078] aicbt_patch_table_load bt uart_flowctrl[3]:1 
+[ 1464.768094] aicbt_patch_table_load bt lpm_enable[3]:0 
+[ 1464.768108] aicbt_patch_table_load bt tx_pwr[3]:28463 
+[ 1465.212835] aicbsp: bt patch version: - Aug 01 2025 11:05:26 - git a26f071
+[ 1465.213393] rwnx_plat_bin_fw_upload_android
+[ 1465.213412] rwnx_load_firmware :firmware path = /lib/firmware/aic8800_fw/SDIO/aic8800D80/fmacfw_8800d80_u02.bin  
+[ 1465.216854] file md5:56562779b8c4debfd9b354891418249a
+[ 1469.245042] rd_version_val=06090101
+[ 1469.367696] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+[ 1469.367741] aicsdio: aicwf_sdio_reg_init
+[ 1469.375842] aicwf_prealloc_init enter
+[ 1469.376381] pre alloc rxbuff list len: 30
+[ 1469.376468] aicbsp: aicbsp_resv_mem_alloc_skb, alloc resv_mem_txdata succuss, id: 0, size: 98304
+[ 1469.378496] aicbsp: aicbsp_get_feature, set FEATURE_SDIO_CLOCK 150 MHz
+[ 1469.379145] tcp_ack_init 
+[ 1470.867769] ieee80211 phy0: HT supp 1, VHT supp 1, HE supp 1
+[ 1470.875042] rwnx_reg_notifier Enter
+[ 1470.882340] ieee80211 phy0: 
+               *******************************************************
+               ** CAUTION: USING PERMISSIVE CUSTOM REGULATORY RULES **
+               *******************************************************
+[ 1470.929641] get_txpwr_max:txpwr_max:18 
+== ip/iw
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+end0             UP             02:00:11:55:0a:1a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+tailscale0       UNKNOWN        <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> 
+wlan0            DOWN           88:00:33:77:4f:6e <BROADCAST,MULTICAST> 
+phy#0
+	Interface wlan0
+		ifindex 4
+		wdev 0x1
+		addr 88:00:33:77:4f:6e
+		type managed
+		txpower 18.00 dBm
+clock:		400000 Hz
+actual clock:	400000 Hz

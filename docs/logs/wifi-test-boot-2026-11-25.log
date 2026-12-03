@@ -1,0 +1,283 @@
+=== WIFI TEST Fri Nov 13 05:32:16 AM UTC 2026
+=== uname: 6.18.65-current-sunxi64
+=== mmc3 antes:
+clock:		400000 Hz
+actual clock:	400000 Hz
+vdd:		21 (3.3 ~ 3.4 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	2 (4 bits)
+timing spec:	2 (sd high-speed)
+signal voltage:	1 (1.80 V)
+driver type:	0 (driver type B)
+[    2.458548] mmc3: new high speed SDIO card at address 390b
+=== GPIO:
+ gpio-210 (                    |reg_vcc_wifi        ) out hi 
+ gpio-211 (                    |reset               ) out hi ACTIVE LOW
+=== carregando driver
+=== iter=60
+=== ip link:
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+end0             DOWN           02:00:11:55:0a:1a <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+=== lsmod:
+sprdwl_ng             327680  1
+uwe5622_bsp_sdio      180224  1 sprdwl_ng
+sunxi_addr             16384  1 sprdwl_ng
+cfg80211              835584  1 sprdwl_ng
+rfkill                 24576  2 cfg80211
+=== sdio ids:
+/sys/bus/sdio/devices/mmc3:390b:1/ 0xc8a1 0x0082 
+/sys/bus/sdio/devices/mmc3:390b:2/ 0xc8a1 0x0182 
+=== dmesg WiFi:
+[  318.697044] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.698987] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.701062] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.702972] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.705035] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.706986] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.709057] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.710978] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.713044] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.714993] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.717061] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.718975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.721037] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.722993] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.725061] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.726976] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.729040] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.730993] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.733063] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.734977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.737041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.738992] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.741058] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.742976] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.745040] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.746991] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.749053] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.751066] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.753140] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.754994] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.757058] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.758975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.761029] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.762985] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.765043] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.766967] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.769020] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.770982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.773038] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.774977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.777033] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.778991] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.781054] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.782976] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.785039] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.786982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.789046] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.790970] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.793023] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.794984] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.797044] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.798972] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.801035] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.802986] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.805049] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.806975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.809031] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.810981] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.813043] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.814975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.817031] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.818982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.821041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.822972] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.825026] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.826982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.829042] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.830974] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.833028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.834979] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.837038] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.838972] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.841028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.842981] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.845039] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.846974] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.849031] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.850988] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.853052] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.854971] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.857027] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.858992] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.861055] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.862971] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.865023] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.866982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.869045] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.870977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.873036] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.874987] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.877053] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.878977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.881033] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.882982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.885041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.886970] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.889022] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.890980] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.893039] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.894973] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.897026] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.898986] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.901049] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.902975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.905028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.906982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.909041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.910973] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.913028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.914985] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.917046] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.918968] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.921049] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.923008] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.925131] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.927011] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.929109] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.930985] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.933065] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.934995] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.937074] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.938986] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.941052] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.942973] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.945042] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.946970] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.949028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.950979] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.953048] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.954966] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.957028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.958982] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.961059] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.962965] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.965035] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.966989] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.969070] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.970967] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.973029] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.974977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.977045] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.978963] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.981023] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.982973] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.985036] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.986967] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.989027] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.990979] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.993053] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.994965] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.997025] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  318.998977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.001051] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.002967] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.005030] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.006988] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.009057] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.010967] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.013029] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.014976] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.017045] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.018966] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.021031] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.023020] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.025147] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.027059] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.029197] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.031094] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.033199] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.035041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.037162] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.040585] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.042729] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.044871] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.047757] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.049883] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.051997] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.054083] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.056191] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.058308] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.060424] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.062515] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.064621] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.066700] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.068795] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.071061] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.073224] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.075131] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.077281] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.079589] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.081796] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.084277] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.086413] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.088558] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.090669] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.092815] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.095048] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.097213] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.099127] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.101261] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.103075] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.105160] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.107032] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.109409] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.111220] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.113313] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.114977] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.117041] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.119019] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.121096] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.122990] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.125080] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.126979] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.129048] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.130969] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.133047] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.135013] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.137096] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.139028] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.141097] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.143228] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.145322] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.146996] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.149068] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.150971] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.153027] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.154985] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.157071] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.158978] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.161046] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.163002] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.165066] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.166989] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.169074] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.170978] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.173045] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.175013] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.177088] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.178975] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.181064] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.183004] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.185064] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.187138] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.189233] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.191033] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.193103] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.195004] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.197069] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.199060] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+[  319.201149] sdiohal:sdiohal_runtime_put wait xmit_cnt:1
+=== FIM
