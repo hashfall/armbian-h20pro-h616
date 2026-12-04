@@ -57,6 +57,15 @@
   só LAN/Tailscale). Código/conf no SD em `/home/glenda/.h20pro-store/wol/`
   (fonte em `scripts/wol/`); CLI `/usr/local/sbin/wol-pc`. Detalhes em
   `docs/logs/2026-12-04-wake-on-lan.md`.
+- **2026-12-04:** **Syncthing** (`syncthing@glenda`, GUI `:8384`) sincroniza
+  `/srv/arquivos` (bind do SD; o SSD USB futuro deve montar no mesmo
+  caminho). **Agate** (Gemini, `agate.service`, `:1965`, conteúdo em
+  `~/gemini`). Os dois usam binários de release no SD
+  (`/home/glenda/.h20pro-store/`). Detalhes em
+  `docs/logs/2026-12-04-syncthing-agate.md`.
+- **Nix na caixa (1 GB): nunca `nix-env -i NOME`** (avalia o nixpkgs inteiro e
+  derruba a caixa por OOM). Use `-iA nixpkgs.NOME`/`nix profile install`, ou
+  binário de release.
 - Não remova checagens de segurança dos scripts para “testar”.
 - **Updates congelados** (`scripts/install-update-guard.sh`): pin −1 + hold +
   hook `h20pro-apt-guard` para `linux-image/dtb/headers/u-boot-*` e

@@ -17,6 +17,7 @@ import socket
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, quote, urlsplit
 
 AQUI = os.path.dirname(os.path.realpath(__file__))
 CONF = os.environ.get("WOL_CONF", os.path.join(AQUI, "wol.conf"))
@@ -121,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
                    None: "sem IP para checar"}[st]
             blocos.append(
                 f'<div class="a"><b>{html.escape(nome)}</b> <code>{a["mac"]}</code>'
-                f'<br>{txt}<form method="post" action="/acordar/{html.escape(nome)}">'
+                f'<br>{txt}<form method="post" action="acordar/{html.escape(nome)}">'
                 f'<button>Ligar</button></form></div>')
         m = f"<p><b>{html.escape(msg)}</b></p>" if msg else ""
         return PAGINA.format(msg=m, alvos="".join(blocos) or "<p>Nenhum alvo.</p>")
@@ -130,9 +131,12 @@ class Handler(BaseHTTPRequestHandler):
         if not self.permitido():
             return self.responder(403, "proibido\n", "text/plain")
         c = self.server.conf
-        if self.path == "/":
-            return self.responder(200, self.pagina())
-        if self.path == "/api/alvos":
+        url = urlsplit(self.path)
+        if url.path == "/":
+            enviado = parse_qs(url.query).get("enviado", [""])[0]
+            msg = f"magic packet enviado para {enviado}" if enviado in c["alvos"] else ""
+            return self.responder(200, self.pagina(msg))
+        if url.path == "/api/alvos":
             return self.responder(200, json.dumps(
                 {n: {**a, "acordado": estado(c, n)} for n, a in c["alvos"].items()}),
                 "application/json")
@@ -153,7 +157,13 @@ class Handler(BaseHTTPRequestHandler):
             if partes[0] == "api":
                 return self.responder(200, json.dumps({"ok": True, "msg": msg}),
                                       "application/json")
-            return self.responder(200, self.pagina(msg))
+            # POST -> redirect -> GET. Location relativa ("../") funciona
+            # tanto em / quanto atras de um proxy em /wol/.
+            self.send_response(303)
+            self.send_header("Location", "../?enviado=" + quote(nome))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         self.responder(404, "nao encontrado\n", "text/plain")
 
     def log_message(self, fmt, *args):

@@ -1,0 +1,29 @@
+# Portal da H20 Pro: o tailscale serve (http://h20pro/) entrega tudo aqui.
+# So escuta em loopback; quem expoe para o tailnet e o tailscale serve.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+http://:8080 {
+	bind 127.0.0.1 ::1
+
+	# Syncthing (GUI usa caminhos relativos: precisa da barra final)
+	redir /files /files/ 308
+	handle_path /files/* {
+		reverse_proxy 127.0.0.1:8384
+	}
+
+	# Wake-on-LAN do desktop
+	redir /desktop /desktop/ 308
+	handle_path /desktop/* {
+		reverse_proxy 127.0.0.1:8099
+	}
+
+	# Pagina inicial
+	handle {
+		root * /home/glenda/.h20pro-store/portal
+		file_server
+	}
+}

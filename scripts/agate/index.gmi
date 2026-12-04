@@ -1,0 +1,12 @@
+# h20pro
+
+Cápsula Gemini servida pelo agate na H20 Pro.
+
+Edite os arquivos em /home/glenda/gemini/ (.gmi = gemtext). Não é preciso reiniciar o serviço.
+
+## Gemtext em 30 segundos
+
+=> gemini://geminiprotocol.net/docs/gemtext.gmi Guia do gemtext
+* "# título", "## subtítulo", "### seção"
+* "=> URL texto" é um link (um por linha)
+* "* item" é lista; "> texto" é citação

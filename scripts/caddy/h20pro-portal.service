@@ -1,0 +1,39 @@
+[Unit]
+Description=Portal da H20 Pro (Caddy em 127.0.0.1:8080, exposto por tailscale serve)
+# Binario, Caddyfile e pagina ficam no SD.
+RequiresMountsFor=/home/glenda/.h20pro-store/caddy /home/glenda/.h20pro-store/portal
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=glenda
+Environment=XDG_CONFIG_HOME=/home/glenda/.h20pro-store/caddy/estado
+Environment=XDG_DATA_HOME=/home/glenda/.h20pro-store/caddy/estado
+Environment=GOMEMLIMIT=64MiB
+ExecStart=/home/glenda/.h20pro-store/caddy/bin/caddy run --config /home/glenda/.h20pro-store/caddy/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/glenda/.h20pro-store/caddy/estado
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
