@@ -1,0 +1,28 @@
+[Unit]
+Description=Wake-on-LAN da H20 Pro (pagina/API na porta 8099)
+# Codigo e configuracao ficam no SD.
+RequiresMountsFor=/home/glenda/.h20pro-store/wol
+Wants=network-online.target
+After=network-online.target tailscaled.service
+
+[Service]
+User=glenda
+ExecStart=/usr/bin/python3 -I /home/glenda/.h20pro-store/wol/wol.py servir
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

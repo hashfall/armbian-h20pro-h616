@@ -46,8 +46,17 @@
   `findmnt -no SOURCE /home/glenda` = `/dev/mmcblk0p1` (SD). O `/home/glenda`
   monta com `nofail`: sem o SD a caixa boota e usa a cópia antiga (200 MB,
   2026-12-01) que ficou no eMMC por baixo do ponto de montagem.
-- Espaço no eMMC é curto (~1,2 GB livres de 7,1 GB): dados do usuário vão no
+- Espaço no eMMC é curto (~1,9 GB livres de 7,1 GB): dados do usuário vão no
   home (SD); evite encher `/`.
+- **2026-12-04:** `/nix`, `/var/lib/docker` e `/var/lib/containerd` são bind
+  mounts de `/home/glenda/.h20pro-store/{nix,docker,containerd}` (SD), via
+  `fstab` com `nofail,x-systemd.requires-mounts-for=/home/glenda`. As units
+  do Nix são **cópias reais** em `/etc` (não links para `/nix`). Sem o SD,
+  Nix/Docker não sobem. Detalhes em `docs/logs/2026-12-04-nix-docker-sd.md`.
+- **2026-12-04:** Wake-on-LAN do desktop: `h20pro-wol.service` (porta 8099,
+  só LAN/Tailscale). Código/conf no SD em `/home/glenda/.h20pro-store/wol/`
+  (fonte em `scripts/wol/`); CLI `/usr/local/sbin/wol-pc`. Detalhes em
+  `docs/logs/2026-12-04-wake-on-lan.md`.
 - Não remova checagens de segurança dos scripts para “testar”.
 - **Updates congelados** (`scripts/install-update-guard.sh`): pin −1 + hold +
   hook `h20pro-apt-guard` para `linux-image/dtb/headers/u-boot-*` e
