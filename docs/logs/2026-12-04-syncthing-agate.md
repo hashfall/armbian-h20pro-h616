@@ -47,3 +47,14 @@ Nada foi instalado no `/` além das units do systemd. O `/` continua em 74%.
 `nix-env -i agate` (sem `-A`) avalia o nixpkgs inteiro para achar o nome. Nesta caixa de 1 GB,
 isso levou ao OOM: o kernel matou o `nix-env` e a caixa ficou sem resposta por alguns minutos.
 Na caixa, use sempre `nix-env -iA nixpkgs.X` / `nix profile install nixpkgs#X`, ou binários de release.
+
+## 2026-12-07 — Agate desativado
+
+Decisão do usuário: Gemini (e Gopher) são cliente-servidor. Para serem públicos, exigem
+port forward em casa ou uma VPS de ponte, e não vale a pena manter na box.
+
+- `sudo systemctl disable --now agate.service`: parado, não sobe no boot, e a porta 1965 está fechada.
+- O link do Gemini saiu da página inicial (`scripts/portal/index.html`).
+- O binário e os certificados continuam em `/home/glenda/.h20pro-store/agate/` (2,1 MB), e o conteúdo em
+  `/home/glenda/gemini/`. Para apagar: `sudo rm -rf /home/glenda/.h20pro-store/agate
+  /etc/systemd/system/agate.service && sudo systemctl daemon-reload` (e `~/gemini`, se quiser).

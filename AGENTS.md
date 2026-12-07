@@ -59,10 +59,18 @@
   `docs/logs/2026-12-04-wake-on-lan.md`.
 - **2026-12-04:** **Syncthing** (`syncthing@glenda`, GUI `:8384`) sincroniza
   `/srv/arquivos` (bind do SD; o SSD USB futuro deve montar no mesmo
-  caminho). **Agate** (Gemini, `agate.service`, `:1965`, conteúdo em
-  `~/gemini`). Os dois usam binários de release no SD
-  (`/home/glenda/.h20pro-store/`). Detalhes em
-  `docs/logs/2026-12-04-syncthing-agate.md`.
+  caminho). Binário de release no SD (`/home/glenda/.h20pro-store/`).
+  Detalhes em `docs/logs/2026-12-04-syncthing-agate.md`.
+- **2026-12-07:** o **Agate (Gemini) foi desativado** por decisão do usuário:
+  servir Gemini/Gopher de casa exige porta aberta ou uma VPS de ponte, e não
+  vale a pena. `agate.service` está `disabled`/parado; o binário e os certificados
+  continuam em `/home/glenda/.h20pro-store/agate` (2 MB) e o conteúdo em `~/gemini`.
+  Não reative sem o usuário pedir.
+- Acesso web pelo Tailscale: `tailscale serve` na porta 80. `http://h20pro/` é a
+  página inicial (`scripts/portal/`), `/files/` leva ao Syncthing e `/desktop/` ao WoL.
+  Sem a barra final, o `tailscale serve` não redireciona e as páginas quebram.
+  O proxy Caddy (`scripts/caddy/`) que resolveria isso **não foi instalado**:
+  aguarda decisão do usuário.
 - **Nix na caixa (1 GB): nunca `nix-env -i NOME`** (avalia o nixpkgs inteiro e
   derruba a caixa por OOM). Use `-iA nixpkgs.NOME`/`nix profile install`, ou
   binário de release.
