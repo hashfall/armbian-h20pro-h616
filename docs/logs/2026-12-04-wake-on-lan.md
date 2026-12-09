@@ -95,3 +95,11 @@ configuração responde 502 com uma mensagem clara; o POST cross-site recebe 403
 (recusa host desconhecido). O CLI contra o Windows dá timeout na porta 22: o OpenSSH
 ainda não foi instalado. Backup do código anterior: `wol.py.bak-20261209`.
 **O desligar real ainda não foi testado.**
+
+Ativado em 2026-12-09: o OpenSSH Server foi instalado no Windows. O script `.ps1` foi colado
+direto no PowerShell de Administrador, dentro de `& { ... } -Chave "..."`, porque o arquivo não estava no PC.
+A impressão digital do host é `SHA256:RBz31BcGvnNYKl/cFKQKG8FYbX+/OazBnnOEf2KdnoI`, a mesma na caixa e no
+Windows, e o `known_hosts` foi gravado. O `wol.conf` da caixa agora tem `desligar desktop = hashf@192.168.0.74`
+(backup em `wol.conf.bak-20261209-desligar`). Com o serviço reiniciado, a página mostra **Desligar**.
+A caixa está no **Wi-Fi** (`wlan0` 192.168.0.163), que é a origem liberada no firewall do Windows.
+O teste real (que desliga o PC) ficou com o usuário.
