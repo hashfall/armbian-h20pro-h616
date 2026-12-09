@@ -56,7 +56,9 @@
 - **2026-12-04:** Wake-on-LAN do desktop: `h20pro-wol.service` (porta 8099,
   só LAN/Tailscale). Código/conf no SD em `/home/glenda/.h20pro-store/wol/`
   (fonte em `scripts/wol/`); CLI `/usr/local/sbin/wol-pc`. Detalhes em
-  `docs/logs/2026-12-04-wake-on-lan.md`.
+  `docs/logs/2026-12-04-wake-on-lan.md`. **2026-12-09:** também **desliga**
+  o PC: SSH com chave restrita a `shutdown` no OpenSSH do Windows
+  (`desligar.key`; ativar com `windows-permitir-desligar.ps1` + `setup-desligar.sh`).
 - **2026-12-04:** **Syncthing** (`syncthing@glenda`, GUI `:8384`) sincroniza
   `/srv/arquivos` (bind do SD; o SSD USB futuro deve montar no mesmo
   caminho). Binário de release no SD (`/home/glenda/.h20pro-store/`).
