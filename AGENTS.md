@@ -54,7 +54,7 @@
   do Nix são **cópias reais** em `/etc` (não links para `/nix`). Sem o SD,
   Nix/Docker não sobem. Detalhes em `docs/logs/2026-12-04-nix-docker-sd.md`.
 - **2026-12-04:** Wake-on-LAN do desktop: `h20pro-wol.service` (porta 8099,
-  só LAN/Tailscale). Código/conf no SD em `/home/glenda/.h20pro-store/wol/`
+  só Tailscale desde 2026-12-09). Código/conf no SD em `/home/glenda/.h20pro-store/wol/`
   (fonte em `scripts/wol/`); CLI `/usr/local/sbin/wol-pc`. Detalhes em
   `docs/logs/2026-12-04-wake-on-lan.md`. **2026-12-09:** também **desliga**
   o PC: SSH com chave restrita a `shutdown` no OpenSSH do Windows
@@ -68,6 +68,13 @@
   vale a pena. `agate.service` está `disabled`/parado; o binário e os certificados
   continuam em `/home/glenda/.h20pro-store/agate` (2 MB) e o conteúdo em `~/gemini`.
   Não reative sem o usuário pedir.
+- **2026-12-09:** acesso **só por chave SSH e só pela tailnet**:
+  `h20pro-firewall.service` (chain `H20PRO-IN`, aceita só `lo`/`tailscale0`
+  + Syncthing 22000/21027, mDNS, DHCP, WireGuard 41641). SSH só chave
+  (`99-access.conf` removido), xrdp sem root, WoL sem LAN. A senha do
+  `glenda`/sudo continua `glenda` por decisão do usuário: não troque. Sem
+  Tailscale, a recuperação é pela UART (`h20pro-firewall stop`). Detalhes em
+  `docs/logs/2026-12-09-hardening.md`.
 - Acesso web pelo Tailscale: `tailscale serve` na porta 80. `http://h20pro/` é a
   página inicial (`scripts/portal/`), `/files/` leva ao Syncthing e `/desktop/` ao WoL.
   Sem a barra final, o `tailscale serve` não redireciona e as páginas quebram.

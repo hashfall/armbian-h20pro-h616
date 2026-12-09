@@ -1,0 +1,13 @@
+[Unit]
+Description=Firewall de entrada da H20 Pro (so loopback e Tailscale)
+Wants=network-pre.target
+Before=network-pre.target ssh.service xrdp.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/h20pro-firewall start
+ExecStop=/usr/local/sbin/h20pro-firewall stop
+
+[Install]
+WantedBy=multi-user.target

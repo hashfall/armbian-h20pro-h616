@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Firewall de entrada da H20 Pro: so loopback e Tailscale abrem servicos.
+#   h20pro-firewall start|stop|status
+# Usa uma chain propria (H20PRO-IN) no iptables/ip6tables (backend nf_tables),
+# ao lado das chains ts-* do Tailscale e das do Docker; nao mexe na policy
+# do INPUT nem no FORWARD.
+set -Eeuo pipefail
+
+CHAIN=H20PRO-IN
+
+regras() {
+    local ipt=$1
+    "$ipt" -N "$CHAIN" 2>/dev/null || "$ipt" -F "$CHAIN"
+    "$ipt" -A "$CHAIN" -i lo -j ACCEPT
+    "$ipt" -A "$CHAIN" -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+    "$ipt" -A "$CHAIN" -m conntrack --ctstate INVALID -j DROP
+    # Tudo o que vem pela tailnet: SSH, RDP, portal, Syncthing GUI, WoL.
+    "$ipt" -A "$CHAIN" -i tailscale0 -j ACCEPT
+    # Containers falando com o host.
+    "$ipt" -A "$CHAIN" -i docker0 -j ACCEPT
+    "$ipt" -A "$CHAIN" -i br-+ -j ACCEPT
+    # WireGuard do Tailscale (conexao direta entre nos).
+    "$ipt" -A "$CHAIN" -p udp --dport 41641 -j ACCEPT
+    # Syncthing: protocolo de sync (autenticado por device ID) e descoberta local.
+    "$ipt" -A "$CHAIN" -p tcp --dport 22000 -j ACCEPT
+    "$ipt" -A "$CHAIN" -p udp --dport 22000 -j ACCEPT
+    "$ipt" -A "$CHAIN" -p udp --dport 21027 -j ACCEPT
+    # mDNS (h20pro.local).
+    "$ipt" -A "$CHAIN" -p udp --dport 5353 -j ACCEPT
+    if [[ $ipt == iptables ]]; then
+        "$ipt" -A "$CHAIN" -p icmp -j ACCEPT
+        "$ipt" -A "$CHAIN" -p udp --sport 67 --dport 68 -j ACCEPT
+    else
+        "$ipt" -A "$CHAIN" -p ipv6-icmp -j ACCEPT
+        "$ipt" -A "$CHAIN" -p udp --sport 547 --dport 546 -j ACCEPT
+    fi
+    "$ipt" -A "$CHAIN" -j DROP
+    "$ipt" -C INPUT -j "$CHAIN" 2>/dev/null || "$ipt" -A INPUT -j "$CHAIN"
+}
+
+limpa() {
+    local ipt=$1
+    while "$ipt" -D INPUT -j "$CHAIN" 2>/dev/null; do :; done
+    "$ipt" -F "$CHAIN" 2>/dev/null || true
+    "$ipt" -X "$CHAIN" 2>/dev/null || true
+}
+
+[[ $EUID -eq 0 ]] || { echo "rode como root" >&2; exit 1; }
+
+case ${1:-} in
+    start) regras iptables; regras ip6tables; echo "firewall h20pro ativo" ;;
+    stop) limpa iptables; limpa ip6tables; echo "firewall h20pro removido" ;;
+    status) iptables -S "$CHAIN"; ip6tables -S "$CHAIN" ;;
+    *) echo "uso: h20pro-firewall start|stop|status" >&2; exit 2 ;;
+esac
